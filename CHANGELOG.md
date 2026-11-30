@@ -5,6 +5,21 @@ All notable changes to this project are documented here. The format follows
 [Semantic Versioning](https://semver.org/). Releases before v0.1.3 are on the
 GitHub Releases page and are not back-filled.
 
+## [v0.1.4] - 2026-11-29
+
+This release raises the minimum Go version to 1.26 and moves templar to goutils v0.1.16. The library API is unchanged.
+
+### Changed
+
+- The `go` directive in go.mod moved from 1.25.0 to 1.26.0, so building templar needs Go 1.26 or later.
+- go.mod pins the toolchain to go1.27.4.
+- `go mod tidy` removed stale entries from go.sum.
+- A weekly CI job now runs govulncheck through panyam/ci-actions/vulncheck.
+
+### Dependencies
+
+- github.com/panyam/goutils v0.1.14 -> v0.1.16
+
 ## [v0.1.3] - 2026-10-03
 
 ### Fixed
