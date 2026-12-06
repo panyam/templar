@@ -5,6 +5,14 @@ All notable changes to this project are documented here. The format follows
 [Semantic Versioning](https://semver.org/). Releases before v0.1.3 are on the
 GitHub Releases page and are not back-filled.
 
+## [v0.1.5] - 2026-12-06
+
+This release only moves goutils to v0.1.17.
+
+### Dependencies
+
+- github.com/panyam/goutils v0.1.16 -> v0.1.17
+
 ## [v0.1.4] - 2026-11-29
 
 This release raises the minimum Go version to 1.26 and moves templar to goutils v0.1.16. The library API is unchanged.
