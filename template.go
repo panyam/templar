@@ -82,6 +82,22 @@ type Extension struct {
 	Rewrites map[string]string
 }
 
+// InNamespace returns the extension as it reads inside a file loaded under
+// namespace, with the same resolution rules TransformName applies to
+// {{ template }} calls there: a bare name gets the namespace, a qualified
+// name stays, and a "::" name is global.
+func (e Extension) InNamespace(namespace string) Extension {
+	out := Extension{
+		SourceTemplate: TransformName(e.SourceTemplate, namespace),
+		DestTemplate:   TransformName(e.DestTemplate, namespace),
+		Rewrites:       make(map[string]string, len(e.Rewrites)),
+	}
+	for from, to := range e.Rewrites {
+		out.Rewrites[TransformName(from, namespace)] = TransformName(to, namespace)
+	}
+	return out
+}
+
 // Returns the cleaned source of this template wihtout all the includes removed (but before they are preprocessed)
 func (t *Template) CleanedSource() (string, error) {
 	if t.cleanedSource == "" {

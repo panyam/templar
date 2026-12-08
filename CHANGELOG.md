@@ -5,6 +5,12 @@ All notable changes to this project are documented here. The format follows
 [Semantic Versioning](https://semver.org/). Releases before v0.1.3 are on the
 GitHub Releases page and are not back-filled.
 
+## [Unreleased]
+
+### Fixed
+
+- An `extend` in a file loaded through `namespace` now names that namespace's templates. Before, `{{# extend "layout" "page" "body" "mine" #}}` in a file loaded as `P` looked for `layout` rather than `P:layout` and failed with `extend: source template not found: layout`. `Extension.InNamespace` applies the same rules `TransformName` applies to template calls.
+
 ## [v0.1.5] - 2026-12-06
 
 This release only moves goutils to v0.1.17.

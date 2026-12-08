@@ -195,3 +195,23 @@ func TestInclude_SelectiveInclude(t *testing.T) {
 		t.Errorf("Expected button, got: %s", result)
 	}
 }
+
+// A file with its own extend loads directly, and also loads under a namespace,
+// where its extend reads and writes that namespace's templates.
+func TestExtend_InsideNamespacedFile(t *testing.T) {
+	files := map[string]string{
+		"base.html": `{{ define "layout" }}<main>{{ block "body" . }}base body{{ end }}</main>{{ end }}`,
+		"profile.html": `{{# include "base.html" #}}
+{{ define "profileBody" }}profile body{{ end }}
+{{# extend "layout" "profilePage" "body" "profileBody" #}}`,
+		"page.html": `{{# namespace "P" "profile.html" #}}
+{{ define "page" }}{{ template "P:profilePage" . }}{{ end }}`,
+	}
+
+	if got := loadAndRender(t, files, "profile.html", "profilePage", nil); got != "<main>profile body</main>" {
+		t.Errorf("direct: got %q", got)
+	}
+	if got := loadAndRender(t, files, "page.html", "page", nil); got != "<main>profile body</main>" {
+		t.Errorf("namespaced: got %q", got)
+	}
+}
