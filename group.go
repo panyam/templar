@@ -140,7 +140,12 @@ func (t *TemplateGroup) PreProcessHtmlTemplate(root *Template, funcs htmpl.FuncM
 		w := Walker{Loader: t.Loader,
 			ProcessedTemplate: func(curr *Template) error {
 				// Collect extensions from this template
-				allExtensions = append(allExtensions, curr.Extensions...)
+				for _, ext := range curr.Extensions {
+					if curr.Namespace != "" {
+						ext = ext.InNamespace(curr.Namespace)
+					}
+					allExtensions = append(allExtensions, ext)
+				}
 
 				// Skip non-root templates that don't have a namespace and no entry points
 				// (they will be processed via normal include mechanism)

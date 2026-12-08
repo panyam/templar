@@ -331,6 +331,18 @@ Namespaces work together with the `extend` directive. First namespace to import,
 └─────────────────────────────────────────────────────────────────────────────┘
 ```
 
+### Extend inside a file that gets namespaced
+
+A file's own `extend` directives follow its namespace, the same way its `{{ template }}` calls do. Say `profile.html` includes `base.html` and builds a page from it:
+
+```
+{{# include "base.html" #}}
+{{ define "profileBody" }}profile body{{ end }}
+{{# extend "layout" "profilePage" "body" "profileBody" #}}
+```
+
+Loaded directly, it defines `profilePage`. Loaded through `{{# namespace "P" "profile.html" #}}`, it defines `P:profilePage`, a copy of `P:layout` that calls `P:profileBody`. A qualified name such as `Base:layout` stays as written, and a `::` name is global.
+
 ## Practical Example: Component Library
 
 ```
