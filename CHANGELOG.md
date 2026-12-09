@@ -5,7 +5,9 @@ All notable changes to this project are documented here. The format follows
 [Semantic Versioning](https://semver.org/). Releases before v0.1.3 are on the
 GitHub Releases page and are not back-filled.
 
-## [Unreleased]
+## [v0.1.7] - 2026-12-08
+
+This release lets an include with `./` or `../` load from an `embed.FS`.
 
 ### Fixed
 
