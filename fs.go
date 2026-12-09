@@ -105,13 +105,16 @@ func (g *FileSystemLoader) folderExists(entry FSFolder) bool {
 	return info.IsDir()
 }
 
-// readTemplate reads a template file from an FSFolder.
+// readTemplate reads a template file from an FSFolder. It cleans the joined path first, since
+// fs.FS implementations such as embed.FS refuse a name with "." or ".." elements, and an include
+// like "./base.html" would otherwise produce one.
 func (g *FileSystemLoader) readTemplate(entry FSFolder, name string) ([]byte, string, error) {
 	entry.resolve()
 	fpath := name
 	if entry.Path != "" && entry.Path != "." {
 		fpath = entry.Path + "/" + name
 	}
+	fpath = path.Clean(fpath)
 	data, err := fs.ReadFile(entry.FS, fpath)
 	if err != nil {
 		return nil, "", err
