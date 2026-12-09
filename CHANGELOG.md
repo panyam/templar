@@ -5,6 +5,12 @@ All notable changes to this project are documented here. The format follows
 [Semantic Versioning](https://semver.org/). Releases before v0.1.3 are on the
 GitHub Releases page and are not back-filled.
 
+## [Unreleased]
+
+### Fixed
+
+- An include with `./` or `../` in it now loads from an `embed.FS`. Before, `{{# include "./base.html" #}}` joined onto its folder as written, and `embed.FS` refuses a name with `.` or `..` elements, so the include failed with `template not found`. `FileSystemLoader` cleans the joined path before it reads the file, and the template's `Path` is the cleaned one.
+
 ## [v0.1.6] - 2026-12-08
 
 This release fixes `extend` inside a namespaced file.
