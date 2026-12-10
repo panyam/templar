@@ -6,7 +6,7 @@ BUILD_DATE ?= $(shell date -u +'%Y-%m-%dT%H:%M:%SZ')
 # ldflags to inject version info
 LDFLAGS := -X main.Version=$(VERSION) -X main.GitCommit=$(GIT_COMMIT) -X main.BuildDate=$(BUILD_DATE)
 
-.PHONY: test install build setup-hooks
+.PHONY: test install build hooks prepush ci ci-test
 
 test:
 	go test ./...
@@ -31,5 +31,16 @@ build:
 install:
 	go build -ldflags="$(LDFLAGS)" -o ${GOBIN}/templar ./cmd/templar
 
-setup-hooks:
-	git config core.hooksPath .githooks
+# local-ci's pre-push hook (scripts/local-ci). It runs make prepush, or make ci when the repo's
+# CI_MODE is local. It replaces .githooks, so drop core.hooksPath if setup-hooks once set it.
+hooks:
+	@[ "$$(git config --get core.hooksPath)" != .githooks ] || git config --unset core.hooksPath
+	scripts/local-ci install-hook
+
+prepush: test
+
+# CI lives in scripts/ci.sh. Each GitHub job runs one make ci-<group>.
+ci:
+	scripts/ci.sh all
+ci-test:
+	scripts/ci.sh $(@:ci-%=%)
