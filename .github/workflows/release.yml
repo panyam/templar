@@ -1,3 +1,4 @@
+# local-ci: github-only. goreleaser runs on release tags and publishes with GitHub's token.
 name: Release
 
 on:
