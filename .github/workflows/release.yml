@@ -5,6 +5,12 @@ on:
   release:
     types: [published]
 
+# Releases published close together run one at a time, in order: a newer one waits
+# for a running one, and replaces one still waiting.
+concurrency:
+  group: ${{ github.workflow }}-release
+  cancel-in-progress: false
+
 permissions:
   contents: write
 
