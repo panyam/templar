@@ -1,17 +1,16 @@
-# local-ci: github-only. goreleaser runs on release tags and publishes with GitHub's token.
+# local-ci: github-only. goreleaser runs on published releases and publishes with GitHub's token.
 name: Release
 
 on:
-  push:
-    tags:
-      - 'v*'
-      - '!v*-*'
+  release:
+    types: [published]
 
 permissions:
   contents: write
 
 jobs:
   goreleaser:
+    if: ${{ !github.event.release.prerelease }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5  # v4
