@@ -36,6 +36,7 @@ run_group() {
   case "$1" in
     test)
       step workflows scripts/local-ci check-workflows
+      step binaries scripts/local-ci check-binaries
       step test make test
       ;;
   esac
